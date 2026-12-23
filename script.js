@@ -219,7 +219,7 @@ $("again").addEventListener("click", () => {
 
 placeGift();
 updateAim();
-say("Puntiryahin ang regalo 🎁! Ayusin ang lakas, tapos pumutok.");
+say("Puntiryahin ang regalo 🎁! Ayusin ang lakas, tapos fire.");
 
 // ---------- Speed, night, fish, flag ----------
 $("speed").addEventListener("click", e => {
