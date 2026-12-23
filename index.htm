@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kapitan Pulotong</title>
+  <meta name="description" content="Kapitan Pulotong sailing his pirate ship.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rye&family=Alegreya:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="sea" id="sea">
+    <div class="titles">
+      <h1>Kapitan Pulotong</h1>
+      <p>Ang pinakamabilis kumain sa pitong dagat</p>
+    </div>
+
+    <svg class="scene" viewBox="0 0 800 500" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Pulotong sailing his pirate ship">
+      <defs><clipPath id="face"><circle cx="130" cy="-42" r="36"/></clipPath></defs>
+
+      <g id="stars" class="night-only">
+        <circle cx="80" cy="90" r="2" fill="#fff"/><circle cx="260" cy="60" r="2.5" fill="#fff"/>
+        <circle cx="420" cy="110" r="2" fill="#fff"/><circle cx="700" cy="70" r="2" fill="#fff"/>
+        <circle cx="620" cy="260" r="2" fill="#fff"/><circle cx="130" cy="220" r="2.5" fill="#fff"/>
+        <circle cx="340" cy="200" r="2" fill="#fff"/>
+      </g>
+      <g id="sun" class="clickable day-only"><circle cx="190" cy="345" r="60" fill="#F6B55A"/></g>
+      <g id="moon" class="night-only"><circle cx="190" cy="250" r="38" fill="#F2F6F7"/>
+        <circle cx="178" cy="240" r="7" fill="#D5DDE0"/><circle cx="202" cy="262" r="5" fill="#D5DDE0"/></g>
+
+      <g class="ship-bob"><g id="ship" transform="translate(400 345) scale(.65)">
+        <g class="ship-tilt">
+          <rect x="-110" y="-250" width="8" height="250" fill="#3a2214"/>
+          <rect x="70" y="-290" width="8" height="290" fill="#3a2214"/>
+          <path d="M-165 -235 H-45 Q-60 -160 -45 -85 Q-105 -65 -165 -85 Q-150 -160 -165 -235Z" fill="#14100F"/>
+          <path d="M10 -275 H138 Q123 -200 138 -110 Q74 -90 10 -110 Q25 -200 10 -275Z" fill="#14100F"/>
+          <text x="-105" y="-140" font-size="48" text-anchor="middle" fill="#F2F6F7">&#9760;</text>
+          <text x="74" y="-185" font-size="56" text-anchor="middle" fill="#F2F6F7">&#9760;</text>
+          <path id="flag" class="flag clickable" d="M78 -288 V-336 L158 -322 L78 -308Z" fill="#B3261E"/>
+          <line x1="190" y1="-5" x2="270" y2="-40" stroke="#3a2214" stroke-width="6"/>
+          <path d="M-190 0 H190 Q170 70 90 82 H-110 Q-170 70 -190 0Z" fill="#4a2c1a"/>
+          <rect x="-182" y="14" width="364" height="6" fill="#D9A441"/>
+          <text x="0" y="52" font-size="20" text-anchor="middle" fill="#D9A441" font-family="Rye, serif">ANG HUGAS-TAKAS</text>
+          <g transform="translate(175 -10)"><line id="barrel" x1="0" y1="0" x2="48" y2="0" stroke="#14100F" stroke-width="14" stroke-linecap="round" transform="rotate(-40)"/></g>
+          <g id="captain" class="clickable">
+            <circle cx="130" cy="-42" r="40" fill="#D9A441"/>
+            <circle cx="130" cy="-42" r="36" fill="#2B1D1A"/>
+            <text x="130" y="-28" font-size="40" text-anchor="middle">&#127988;&#8205;&#9760;&#65039;</text>
+            <image id="captainPhoto" href="pulotong.png" x="94" y="-78" width="72" height="72" preserveAspectRatio="xMidYMid slice" clip-path="url(#face)"/>
+            <path d="M98 -76 Q130 -112 162 -76 Q130 -88 98 -76Z" fill="#14100F"/>
+          </g>
+        </g>
+      </g></g>
+
+      <g class="wave wave-back"><path d="M-600 395 q75 -30 150 0 t150 0 t150 0 t150 0 t150 0 t150 0 t150 0 t150 0 t150 0 t150 0 t150 0 t150 0 t150 0 t150 0 t150 0 t150 0 V500 H-600Z" fill="#1F6F78"/></g>
+      <g transform="translate(250 395)"><g id="fish" opacity="0">
+        <ellipse cx="0" cy="0" rx="18" ry="9" fill="#F08A4B"/>
+        <path d="M-15 0 L-31 -10 L-31 10Z" fill="#F08A4B"/>
+        <circle cx="9" cy="-2" r="2.5" fill="#10243A"/>
+      </g></g>
+      <g class="wave wave-front"><path d="M-600 430 q75 -26 150 0 t150 0 t150 0 t150 0 t150 0 t150 0 t150 0 t150 0 t150 0 t150 0 t150 0 t150 0 t150 0 t150 0 t150 0 t150 0 V500 H-600Z" fill="#0A2A3A"/></g>
+
+      <g id="aimDots"></g>
+      <g id="gift" transform="translate(680 408)"><text class="gift-bob" y="0" font-size="46" text-anchor="middle">&#127873;</text></g>
+      <g id="fx"></g>
+
+      <g id="speech" class="clickable" tabindex="0" role="button" aria-label="Pakinggan ang susunod na sigaw ni Kapitan">
+        <path d="M545 215 L585 215 L498 292Z" fill="#F2F6F7" stroke="#2B1D1A" stroke-width="4" stroke-linejoin="round"/>
+        <foreignObject x="510" y="105" width="270" height="112">
+          <div id="bubbleText" class="bubble-text">Hoy! Sino kumuha ng ulam ko?!</div>
+        </foreignObject>
+      </g>
+    </svg>
+
+    <div class="hud" id="hud">Tira: <b id="shots">0</b></div>
+
+    <div class="panel win" id="panel" role="dialog" aria-live="polite" hidden>
+      <div class="snow" id="snow" aria-hidden="true"></div>
+      <h2>Merry Christmas, Pulotong! 🎄</h2>
+      <p id="panelText">Tama ang tira! Nabuksan ang regalo. Maligayang Pasko mula sa buong pamilya!</p>
+      <button id="again" type="button">Maglaro ulit</button>
+    </div>
+
+    <div class="controls">
+      <div class="aim">
+        <label>Lakas <input id="power" type="range" min="30" max="80" value="50" aria-label="Lakas ng kanyon"> <output id="powerOut">50</output></label>
+      </div>
+      <button id="fire" type="button">💥 Pumutok!</button>
+      <button id="speed" type="button" aria-pressed="false">💨 Bilis</button>
+      <button id="night" type="button" aria-pressed="false">🌙 Gabi</button>
+      <button id="fishBtn" type="button">🐟 Isda</button>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

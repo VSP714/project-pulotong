@@ -1,0 +1,114 @@
+:root { --ink: #2B1D1A; --gold: #D9A441; --paper: #F2F6F7; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { background: #10243A; font-family: "Alegreya", Georgia, serif; color: #fff; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
+.sea {
+  position: relative; height: 100vh; height: 100svh; min-height: 440px; overflow: hidden;
+  background: linear-gradient(#10243A 0%, #7A3E4F 45%, #F08A4B 80%, #F6B55A 100%);
+}
+.sea::before {
+  content: ""; position: absolute; inset: 0; opacity: 0; transition: opacity 1s;
+  background: linear-gradient(#050B1A 0%, #0E1F3F 55%, #2B4A70 100%);
+}
+.sea.night::before { opacity: 1; }
+
+.titles { position: absolute; z-index: 2; top: 1rem; left: 0; right: 0; text-align: center; pointer-events: none; }
+.titles h1 { margin: 0; font: 400 clamp(1.8rem, 6vw, 3.2rem) "Rye", serif; text-shadow: 0 3px 0 var(--ink); }
+.titles p { margin: .2rem 0 0; font-size: clamp(1rem, 2.5vw, 1.25rem); text-shadow: 0 2px 0 var(--ink); }
+
+.scene { position: absolute; left: 0; bottom: 0; width: 100%; height: 100%; overflow: visible; }
+.clickable { cursor: pointer; }
+.day-only, .night-only { transition: opacity 1s; }
+.night-only { opacity: 0; }
+.sea.night .night-only { opacity: 1; }
+.sea.night .day-only { opacity: 0; }
+
+.ship-bob { animation: bob 4s ease-in-out infinite; }
+.ship-tilt { transform-origin: 0 40px; animation: tilt 6s ease-in-out infinite; }
+@keyframes bob { 50% { transform: translateY(10px); } }
+@keyframes tilt { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+.flag { transform-origin: 78px -300px; animation: flap 1.2s ease-in-out infinite; }
+@keyframes flap { 50% { transform: skewY(6deg) scaleX(.92); } }
+.wave { animation: drift 9s linear infinite; }
+.wave-back { animation-duration: 14s; }
+@keyframes drift { to { transform: translateX(-600px); } }
+
+/* Speed boost */
+.sea.fast .wave { animation-duration: 3s; }
+.sea.fast .wave-back { animation-duration: 5s; }
+.sea.fast .ship-tilt { animation-duration: 2.5s; }
+.sea.fast .ship-bob { animation-duration: 1.6s; }
+
+.bubble-text {
+  width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
+  background: var(--paper); color: var(--ink); border: 4px solid var(--ink); border-radius: 22px;
+  padding: 8px 12px; text-align: center; font: 700 26px/1.15 "Alegreya", serif;
+}
+#speech:hover .bubble-text, #speech:focus-visible .bubble-text { background: var(--gold); }
+
+.controls {
+  position: absolute; z-index: 3; left: 0; right: 0; bottom: 1rem;
+  display: flex; flex-wrap: wrap; gap: .6rem; justify-content: center; padding: 0 1rem;
+}
+.controls button {
+  font: 700 1.1rem "Alegreya", serif; cursor: pointer; color: var(--paper);
+  background: rgba(43, 29, 26, .92); border: 2px solid var(--gold); border-radius: 8px; padding: .6rem 1.1rem;
+}
+.controls button:hover { background: #B3261E; }
+.controls button:active { transform: translateY(2px); }
+.controls button[aria-pressed="true"] { background: var(--gold); color: var(--ink); }
+
+@media (orientation: portrait) {
+  .scene { height: auto; aspect-ratio: 8 / 5; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ship-bob, .ship-tilt, .flag, .wave { animation: none; }
+  .sea::before, .day-only, .night-only { transition: none; }
+}
+
+/* ---------- Aiming game ---------- */
+.hud {
+  position: absolute; z-index: 3; top: 5.4rem; left: 50%; transform: translateX(-50%);
+  background: rgba(43, 29, 26, .9); border: 2px solid var(--gold); border-radius: 8px;
+  padding: .3rem 1rem; font: 700 1.2rem "Alegreya", serif; white-space: nowrap;
+}
+.gift-bob { animation: giftbob 2.4s ease-in-out infinite; }
+@keyframes giftbob { 50% { transform: translateY(-7px); } }
+.aim {
+  display: flex; flex-wrap: wrap; gap: .4rem 1rem; justify-content: center; align-items: center;
+  background: rgba(43, 29, 26, .92); border: 2px solid var(--gold); border-radius: 8px; padding: .4rem .9rem;
+  font: 700 1.05rem "Alegreya", serif;
+}
+.aim label { display: flex; align-items: center; gap: .4rem; }
+.aim input { width: 7.5rem; accent-color: #D9402F; }
+.aim output { min-width: 2.4rem; }
+.controls button:disabled { opacity: .5; cursor: not-allowed; }
+
+.panel {
+  position: absolute; z-index: 6; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  width: min(92%, 30rem); max-height: 90%; overflow: hidden; text-align: center;
+  background: rgba(43, 29, 26, .95); border: 4px double var(--gold); border-radius: 12px; padding: 1.5rem;
+}
+.panel[hidden] { display: none; }
+.panel h2 { margin: 0 0 .6rem; font: 400 clamp(1.6rem, 6vw, 2.4rem) "Rye", serif; color: var(--gold); position: relative; }
+.panel p { margin: 0 0 1.1rem; font-size: 1.2rem; position: relative; }
+.panel button {
+  position: relative; font: 700 1.2rem "Alegreya", serif; cursor: pointer;
+  background: #B3261E; color: #fff; border: 2px solid var(--gold); border-radius: 8px; padding: .7rem 1.6rem;
+}
+.panel button:hover { background: #D9402F; }
+.panel.win h2 { font-size: clamp(2rem, 9vw, 3.4rem); color: #fff; text-shadow: 0 3px 0 #B3261E; }
+.panel.win { background: rgba(14, 60, 40, .96); }
+
+.snow { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.snow span { position: absolute; top: -2rem; animation: fall linear infinite; }
+@keyframes fall { to { transform: translateY(26rem) rotate(240deg); } }
+@media (prefers-reduced-motion: reduce) { .snow span, .gift-bob { animation: none; } }
+
+/* Phones in portrait: controls become a dock under the scene so they never cover the ship */
+@media (orientation: portrait) {
+  .controls { bottom: 0; background: #0A2A3A; padding: .8rem 1rem 1rem; }
+  .scene { bottom: var(--dock, 11rem); }
+}
